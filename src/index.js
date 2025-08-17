@@ -1,0 +1,13 @@
+import express from 'express';
+import dotenv from 'dotenv';
+import cors from 'cors';
+import mongoose from 'mongoose';
+import eventRoutes from './routes/events.js';
+import bookingRoutes from './routes/bookings.js';
+dotenv.config();
+const app = express();
+app.use(cors()); app.use(express.json());
+mongoose.connect(process.env.MONGO_URI).then(()=>console.log('DB connected'));
+app.use('/api/events', eventRoutes);
+app.use('/api/bookings', bookingRoutes);
+app.listen(process.env.PORT||5010, ()=>console.log('Event Booking API running'));
